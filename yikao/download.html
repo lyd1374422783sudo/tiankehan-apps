@@ -1,0 +1,35 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>老于医考下载</title>
+<style>body{margin:0;font-family:sans-serif;background:linear-gradient(160deg,#0b3b4f,#0e7c86);color:#fff;min-height:100vh;display:flex;align-items:center;justify-content:center}
+.card{text-align:center;padding:32px 24px;max-width:360px}.icon{font-size:72px}h1{margin:12px 0 6px;font-size:34px}
+p{opacity:.9;line-height:1.7}button{background:linear-gradient(90deg,#ff8a3d,#ffb03d);border:0;color:#fff;font-size:20px;font-weight:700;padding:16px 42px;border-radius:999px;box-shadow:0 8px 24px rgba(0,0,0,.3)}
+#msg{margin-top:16px;font-size:14px;min-height:20px}.sign{margin-top:26px;opacity:.85;font-size:14px}</style></head>
+<body><div class="card"><div class="icon">🩺</div><h1>老于医考</h1>
+<p>临床执业医师原创模拟题<br>3681道题 · 图文解析 · 错题本 · 难题收藏</p>
+<button id="btn" onclick="dl()">下载安装包</button><div id="msg"></div>
+<div class="sign">每一道题的坚持，都在为梦想积攒底气。<br>—— 李亚东</div></div>
+<script>
+var URLS=[
+'https://cdn.jsdelivr.net/gh/lyd1374422783sudo/tiankehan-apps@main/yikao/yikao-2.2.apk.b64',
+'https://fastly.jsdelivr.net/gh/lyd1374422783sudo/tiankehan-apps@main/yikao/yikao-2.2.apk.b64',
+'https://raw.githubusercontent.com/lyd1374422783sudo/tiankehan-apps/main/yikao/yikao-2.2.apk.b64'];
+async function dl(){
+ var m=document.getElementById('msg'),b=document.getElementById('btn');
+ b.disabled=true;m.textContent='正在下载，请稍候…';
+ for(var i=0;i<URLS.length;i++){
+  try{
+   var r=await fetch(URLS[i]);if(!r.ok)continue;
+   var t=(await r.text()).replace(/\s/g,'');
+   if(t.length<1000||t.indexOf('UEs')!==0)continue;
+   var bin=atob(t),arr=new Uint8Array(bin.length);
+   for(var j=0;j<bin.length;j++)arr[j]=bin.charCodeAt(j);
+   var blob=new Blob([arr],{type:'application/vnd.android.package-archive'});
+   var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='老于医考.apk';
+   document.body.appendChild(a);a.click();a.remove();
+   m.textContent='下载完成，点开安装包安装。如提示未知来源，允许即可。';
+   b.disabled=false;return;
+  }catch(e){}
+ }
+ m.textContent='下载失败，网络不稳，请稍后重试。';b.disabled=false;
+}
+</script></body></html>
