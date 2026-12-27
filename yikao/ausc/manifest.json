@@ -1,0 +1,19 @@
+{
+ "pack": "ausc-v1",
+ "count": 64,
+ "format": "zip-base64-parts",
+ "parts": [
+  "part1.b64",
+  "part2.b64",
+  "part3.b64",
+  "part4.b64"
+ ],
+ "partBytes": [
+  3131467,
+  3131467,
+  3131467,
+  3131467
+ ],
+ "b64Sha256": "e16f7abd0aaee480746a89a1839131b70f55e55f2bc28c08bb16f69097505baf",
+ "zipSha256": "1d1a52beab2cc90bd7e757417f61d442b2d89518ccd16e565eb6c77f84635048"
+}
