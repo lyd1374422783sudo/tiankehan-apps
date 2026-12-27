@@ -1,17 +1,25 @@
-<!doctype html><html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>下载老于医考</title></head>
-<body style="font-family:sans-serif;text-align:center;padding:40px 20px;background:#F7F3EC;color:#3d3428">
-<h1>老于医考</h1><p id="s">正在准备下载…</p>
-<button id="b" style="font-size:20px;padding:14px 36px;border:0;border-radius:999px;background:#7D9B76;color:#fff">下载安装包</button>
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>下载老于医考</title></head>
+<body style="font-family:sans-serif;text-align:center;padding:48px 20px;background:#F7F3EC;color:#3d3428;margin:0">
+<div style="font-size:64px">🩺</div><h1 style="margin:8px 0">老于医考</h1>
+<p style="color:#7a6a55">执业医师刷题 · 原创模拟题</p>
+<p id="s" style="min-height:24px">点下面按钮下载安装包</p>
+<button id="b" style="font-size:20px;padding:14px 40px;border:0;border-radius:999px;background:#7D9B76;color:#fff">📥 下载老于医考</button>
+<p style="color:#9a8a74;font-size:13px;margin-top:24px">下载完成后点开安装，如提示未知应用请允许安装。<br>小李工作室出品</p>
 <script>
-async function go(){try{
-document.getElementById('s').textContent='正在下载，请稍候…';
-const v=await (await fetch('https://raw.githubusercontent.com/lyd1374422783sudo/tiankehan-apps/main/yikao/version.json?t='+Date.now())).json();
-const t=await (await fetch(v.downloadUrl)).text();
+const SRC=['https://cdn.jsdelivr.net/gh/lyd1374422783sudo/tiankehan-apps@main/yikao/','https://fastly.jsdelivr.net/gh/lyd1374422783sudo/tiankehan-apps@main/yikao/','https://raw.githubusercontent.com/lyd1374422783sudo/tiankehan-apps/main/yikao/'];
+async function first(path){let last;for(const s of SRC){try{const r=await fetch(s+path+'?t='+Date.now());if(r.ok)return r;}catch(e){last=e;}}throw last||new Error('fail');}
+async function go(){const s=document.getElementById('s'),b=document.getElementById('b');b.disabled=true;
+try{s.textContent='正在连接下载通道…';
+const v=await (await first('version.json')).json();
+const name=v.downloadUrl.split('/').pop();
+s.textContent='正在下载 '+v.latestVersion+' 版，请稍候…';
+const t=await (await first(name)).text();
 const bin=atob(t.trim());const bytes=new Uint8Array(bin.length);
 for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
 const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([bytes],{type:'application/vnd.android.package-archive'}));
 a.download='老于医考.apk';a.click();
-document.getElementById('s').textContent='下载已开始，下载完点开安装（需允许安装未知应用）。';
-}catch(e){document.getElementById('s').textContent='下载失败，请检查网络后重试。';}}
-document.getElementById('b').onclick=go;go();
+s.textContent='下载已开始，下载完点开安装。';
+}catch(e){s.textContent='下载失败，请检查网络后点按钮重试。';}
+b.disabled=false;}
+document.getElementById('b').onclick=go;
 </script></body></html>
